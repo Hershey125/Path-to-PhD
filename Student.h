@@ -1,32 +1,59 @@
+#ifndef STUDENT_H
+#define STUDENT_H
+
+#include <string>
 #include "Experience.h"
 #include "Skill.h"
 #include "Opportunities.h"
 using namespace std;
-// Stores a student's academic history 
+
 class Student {
 private:
-
-string name;
-string major;
-string education;
-
-static const int size = 10;
-Experience experiences[size];
-Skill skills[size];
-Opportunities opportunity[size];
-
+    string name;
+    string major;
+    string education;
+    string school;
+    string academicGoal;
+    static const int size = 10;
+    Experience experiences[size];
+    Skill skills[size];
+    Opportunities opportunity[size];
+    int experienceCount = 0;
+    int skillCount = 0;
+    int opportunityCount = 0;
 
 public:
-Student(string name, string major, string educationlevel);
-
-string getName();
-string getMajor();
-string getEducationLevel();
-
-void addExperience( Experience experience);
-void addSkill( Skill skill);
-void addOpportunity(Opportunities  opportunity);
-
-void displayProfile() const;
-
+    Student();
+    Student(string name, string major, string educationlevel);
+    string getName() const;
+    string getMajor() const;
+    string getEducationLevel() const;
+    string getSchool() const;
+    string getAcademicGoal() const;
+    void setName(string name);
+    void setMajor(string major);
+    void setEducationLevel(string education);
+    void setSchool(string school);
+    void setAcademicGoal(string academicGoal);
+    int getExperienceCount() const;
+    Experience getExperience(int index) const;
+    bool addExperience(Experience experience);
+    bool editExperience(int index, Experience experience);
+    bool removeExperience(int index);
+    void clearExperiences();
+    int getSkillCount() const;
+    Skill getSkill(int index) const;
+    bool addSkill(Skill skill);
+    bool editSkill(int index, Skill skill);
+    bool removeSkill(int index);
+    void clearSkills();
+    int getOpportunityCount() const;
+    Opportunities getOpportunity(int index) const;
+    bool addOpportunity(Opportunities opportunity);
+    bool editOpportunity(int index, Opportunities opportunity);
+    bool removeOpportunity(int index);
+    void clearOpportunities();
+    void displayProfile() const;
 };
+
+#endif

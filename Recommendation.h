@@ -1,10 +1,22 @@
+#ifndef RECOMMENDATION_H
+#define RECOMMENDATION_H
 
-// Generates next step / goal from a student's profile
+#include <string>
+using namespace std;
+
 class Recommendation {
 private:
+    string message;
+    string priority;
 
 public:
-Recommendation();
-
-
+    Recommendation();
+    Recommendation(string message, string priority);
+    string getMessage() const;
+    string getPriority() const;
+    void setMessage(string message);
+    void setPriority(string priority);
+    void displayRecommendation() const;
 };
+
+#endif
