@@ -11,14 +11,18 @@ classDiagram
         -string school
         -string academicGoal
         -static const int size
-        -Experience experiences[size]
+        -Experience* experiences
+        -int experienceCapacity
         -Skill skills[size]
         -Opportunities opportunity[size]
         -int experienceCount
         -int skillCount
         -int opportunityCount
         +Student()
-        +Student(string name, string major, string educationlevel)
+        +Student(string name, string major, string educationlevel, int experienceCapacity)
+        +~Student()
+        +Student(const Student& other) deleted
+        +operator=(const Student& other) deleted
         +getName() string
         +getMajor() string
         +getEducationLevel() string
@@ -30,6 +34,7 @@ classDiagram
         +setSchool(string school) void
         +setAcademicGoal(string academicGoal) void
         +getExperienceCount() int
+        +getExperienceCapacity() int
         +getExperience(int index) Experience
         +addExperience(Experience experience) bool
         +editExperience(int index, Experience experience) bool
@@ -118,7 +123,7 @@ classDiagram
         +setStatus(string status) void
         +displayOpportunity() void
     }
-    Student "1" *-- "0..10" Experience : experiences
+    Student "1" *-- "0..*" Experience : experiences
     Student "1" *-- "0..10" Skill : skills
     Student "1" *-- "0..10" Opportunities : opportunity
 ```

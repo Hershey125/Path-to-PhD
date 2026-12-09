@@ -15,7 +15,8 @@ private:
     string school;
     string academicGoal;
     static const int size = 10;
-    Experience experiences[size];
+    Experience* experiences = nullptr;
+    int experienceCapacity = 0;
     Skill skills[size];
     Opportunities opportunity[size];
     int experienceCount = 0;
@@ -24,7 +25,10 @@ private:
 
 public:
     Student();
-    Student(string name, string major, string educationlevel);
+    Student(string name, string major, string educationlevel, int experienceCapacity = 10);
+    ~Student();
+    Student(const Student& other) = delete;
+    Student& operator=(const Student& other) = delete;
     string getName() const;
     string getMajor() const;
     string getEducationLevel() const;
@@ -36,6 +40,7 @@ public:
     void setSchool(string school);
     void setAcademicGoal(string academicGoal);
     int getExperienceCount() const;
+    int getExperienceCapacity() const;
     Experience getExperience(int index) const;
     bool addExperience(Experience experience);
     bool editExperience(int index, Experience experience);
