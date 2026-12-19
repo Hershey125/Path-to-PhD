@@ -74,7 +74,7 @@ void Student::displayProfile() const {
 double Student::getGPA() const { return gpa; }
 
 void Student::setGPA(double value) {
-    if (value >= 0 && value <= 4) gpa = value;
+    if (value == -1 || (value >= 0 && value <= 4)) gpa = value;
 }
 
 int Student::getSkillCount() const { return skillCount; }
@@ -90,3 +90,6 @@ bool Student::addSkill(Skill skill) {
     skillCount++;
     return true;
 }
+
+void Student::clearSkills() { skillCount = 0; }
+void Student::clearExperiences() { experienceCount = 0; }

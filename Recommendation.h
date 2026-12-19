@@ -14,6 +14,7 @@ public:
     Recommendation(string title, string message, string priority);
     Recommendation();
     Recommendation(string message, string priority);
+    string getTitle() const { return title; }
     string getMessage() const;
     string getPriority() const;
     void setMessage(string message);

@@ -6,7 +6,8 @@
 #include <string>
 #include "Student.h"
 #include "Experience.h"
-#include "ProfileAnalyzer.h"
+#include "Dashboard.h"
+#include <unistd.h>
 using namespace std;
 
 bool askYesNo(const string& question, bool& yes) {
@@ -27,7 +28,33 @@ bool askYesNo(const string& question, bool& yes) {
     }
 }
 
-int main() {
+bool loadOptions(vector<IdealStudent>& options) {
+    ifstream file("data/ee_skills.txt");
+    if (!file) {
+        cout << "Cannot open data/ee_skills.txt. Run from the project folder.\n";
+        return false;
+    }
+
+    string line;
+    while (getline(file, line)) {
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (line.empty()) continue;
+        IdealStudent option;
+        if (!option.loadFocus(line)) {
+            cout << "Each EE focus needs a name and 1 to 10 skills.\n";
+            return false;
+        }
+        options.push_back(option);
+    }
+    if (options.empty()) {
+        cout << "No EE focus areas found in data/ee_skills.txt.\n";
+        return false;
+    }
+
+    return true;
+}
+
+int textMode() {
     string name, major, education, school, academicGoal;
     int numberOfExperiences = 0;
 
@@ -107,28 +134,8 @@ int main() {
         cout << "Please enter a GPA between 0 and 4.\n";
     }
 
-    ifstream file("data/ee_skills.txt");
-    if (!file) {
-        cout << "Cannot open data/ee_skills.txt. Run from the project folder.\n";
-        return 1;
-    }
-
     vector<IdealStudent> options;
-    string line;
-    while (getline(file, line)) {
-        if (!line.empty() && line.back() == '\r') line.pop_back();
-        if (line.empty()) continue;
-        IdealStudent option;
-        if (!option.loadFocus(line)) {
-            cout << "Each EE focus needs a name and 1 to 10 skills.\n";
-            return 1;
-        }
-        options.push_back(option);
-    }
-    if (options.empty()) {
-        cout << "No EE focus areas found in data/ee_skills.txt.\n";
-        return 1;
-    }
+    if (!loadOptions(options)) return 1;
 
     cout << "\nChoose an electrical engineering focus:\n";
     for (size_t i = 0; i < options.size(); i++)
@@ -163,5 +170,22 @@ int main() {
     ProfileAnalyzer analyzer(selected);
     analyzer.analyzeProfile(student);
     analyzer.displayRecommendations();
+    return 0;
+}
+
+int main(int argc, char* argv[]) {
+    string mode = argc > 1 ? argv[1] : "";
+    if (mode == "--text" || !isatty(STDIN_FILENO) || !isatty(STDOUT_FILENO))
+        return textMode();
+
+    vector<IdealStudent> options;
+    if (!loadOptions(options)) return 1;
+    try {
+        Dashboard dashboard(options);
+        dashboard.run(mode == "--demo");
+    } catch (const exception& error) {
+        cerr << error.what() << "\nUse make text for the original prompts.\n";
+        return 1;
+    }
     return 0;
 }

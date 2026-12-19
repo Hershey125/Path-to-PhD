@@ -13,11 +13,12 @@ static string normalize(string text) {
     return result;
 }
 
-void ProfileAnalyzer::analyzeProfile(const Student& student) {
+void ProfileAnalyzer::analyzeProfile(const Student& student, bool print) {
+    printReport = print;
     clearRecommendations();
-    cout << "\n=== Profile Analysis ===\n";
-    cout << "Your goal: " << student.getAcademicGoal() << "\n";
-    cout << "Sample EE PhD focus: " << ideal.getAcademicGoal() << "\n";
+    if (printReport) cout << "\n=== Profile Analysis ===\n";
+    if (printReport) cout << "Your goal: " << student.getAcademicGoal() << "\n";
+    if (printReport) cout << "Sample EE PhD focus: " << ideal.getAcademicGoal() << "\n";
     analyzeGPA(student);
     analyzeExperiences(student);
     analyzeSkills(student);
@@ -25,10 +26,10 @@ void ProfileAnalyzer::analyzeProfile(const Student& student) {
 
 void ProfileAnalyzer::analyzeGPA(const Student& student) {
     if (student.getGPA() < 0) {
-        cout << "GPA: not provided (skipped)\n";
+        if (printReport) cout << "GPA: not provided (skipped)\n";
         return;
     }
-    cout << "GPA: " << student.getGPA() << " | Target: " << ideal.getGPA() << "\n";
+    if (printReport) cout << "GPA: " << student.getGPA() << " | Target: " << ideal.getGPA() << "\n";
     if (student.getGPA() < ideal.getGPA()) {
         addRecommendation(Recommendation("Improve your GPA",
             "Meet with an advisor to plan which classes to focus on next term.", "HIGH"));
@@ -36,15 +37,15 @@ void ProfileAnalyzer::analyzeGPA(const Student& student) {
 }
 
 void ProfileAnalyzer::analyzeExperiences(const Student& student) {
-    int research = 0, internships = 0;
+    research = internships = 0;
     for (int i = 0; i < student.getExperienceCount(); i++) {
         string type = normalize(student.getExperience(i).getType());
         if (type == "research") research++;
         else if (type == "internship") internships++;
     }
 
-    cout << "Research experiences: " << research << " | Target: " << ideal.getResearchCount() << "\n";
-    cout << "Internships: " << internships << " | Target: " << ideal.getInternshipCount() << "\n";
+    if (printReport) cout << "Research experiences: " << research << " | Target: " << ideal.getResearchCount() << "\n";
+    if (printReport) cout << "Internships: " << internships << " | Target: " << ideal.getInternshipCount() << "\n";
     if (research < ideal.getResearchCount()) {
         addRecommendation(Recommendation("Gain research experience",
             "Ask a professor about joining a research project in your field.", "HIGH"));
@@ -56,7 +57,7 @@ void ProfileAnalyzer::analyzeExperiences(const Student& student) {
 }
 
 void ProfileAnalyzer::analyzeSkills(const Student& student) {
-    int matches = 0;
+    matches = 0;
     for (int i = 0; i < ideal.getSkillCount(); i++) {
         string target = ideal.getSkill(i);
         bool found = false;
@@ -67,7 +68,7 @@ void ProfileAnalyzer::analyzeSkills(const Student& student) {
             }
         }
         if (found) {
-            cout << "Matched: " << target << "\n";
+            if (printReport) cout << "Matched: " << target << "\n";
             matches++;
         }
         else {
@@ -75,7 +76,7 @@ void ProfileAnalyzer::analyzeSkills(const Student& student) {
                 "Complete a small project using " + target + " and add it to your profile.", "MEDIUM"));
         }
     }
-    cout << "Matching skills: " << matches << " of " << ideal.getSkillCount() << "\n";
+    if (printReport) cout << "Matching skills: " << matches << " of " << ideal.getSkillCount() << "\n";
 }
 
 bool ProfileAnalyzer::addRecommendation(Recommendation recommendation) {

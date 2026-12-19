@@ -1,6 +1,25 @@
 # Path-to-PhD
 CIS 25 Major Project 2026 Fall
 
+## Interactive dashboard
+
+From the project folder in a Linux x86-64 GitHub Codespace, maximize the terminal and run `make run`. Use at least 64 columns and 20 rows. The first build uses npm to download OpenTUI 0.9.19, then g++ links the C++11 program to its native library. The build stays in `.build/`.
+
+Use `make demo` to start with a sample student or `make text` for the original prompts. The profile lives in memory for this session.
+
+| Keys | Action |
+| --- | --- |
+| Left / Right or 1 / 2 / 3 | Switch between Profile, Progress and Next steps |
+| Up / Down | Browse experiences, skills or recommendations |
+| Space | Toggle the highlighted skill and recalculate recommendations |
+| Enter | Confirm an entry or follow a recommendation to its tab |
+| E / F | Edit the profile or choose an EE focus. Changing focus resets the skill checklist. |
+| Esc / Q | Go back during setup or quit from the dashboard |
+
+Try checking Timing analysis in the digital design demo. The skill count goes from two to three, and the matching recommendation disappears.
+
+## Class diagram
+
 ```mermaid
 classDiagram
     direction TB

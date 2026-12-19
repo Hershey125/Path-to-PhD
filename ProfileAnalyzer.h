@@ -10,6 +10,8 @@ using namespace std;
 class ProfileAnalyzer {
 private:
     IdealStudent ideal;
+    int research = 0, internships = 0, matches = 0;
+    bool printReport = true;
     void analyzeGPA(const Student& student);
     void analyzeExperiences(const Student& student);
     void analyzeSkills(const Student& student);
@@ -19,7 +21,10 @@ private:
 
 public:
     explicit ProfileAnalyzer(const IdealStudent& benchmark);
-    void analyzeProfile(const Student& student);
+    void analyzeProfile(const Student& student, bool print = true);
+    int getMatchedSkillCount() const { return matches; }
+    int getResearchCount() const { return research; }
+    int getInternshipCount() const { return internships; }
     void checkDeadlines(const Student& student);
     int getRecommendationCount() const;
     Recommendation getRecommendation(int index) const;
