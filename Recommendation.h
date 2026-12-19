@@ -6,10 +6,12 @@ using namespace std;
 
 class Recommendation {
 private:
+    string title;
     string message;
     string priority;
 
 public:
+    Recommendation(string title, string message, string priority);
     Recommendation();
     Recommendation(string message, string priority);
     string getMessage() const;

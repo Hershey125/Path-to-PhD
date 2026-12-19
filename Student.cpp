@@ -62,11 +62,31 @@ void Student::displayProfile() const {
     cout<< "Academic goal: " <<academicGoal << endl;
     cout<< "Experiences: " <<experienceCount << endl;
 
-    if (experienceCount ==0){
+    if (experienceCount == 0){
     cout<<"No experiences added yet.\n";
     }
     for (int i= 0;i<experienceCount;i++) {
     cout << "\nExperience " << i + 1 << endl;
     experiences[i].displayExperience();
     }
+}
+
+double Student::getGPA() const { return gpa; }
+
+void Student::setGPA(double value) {
+    if (value >= 0 && value <= 4) gpa = value;
+}
+
+int Student::getSkillCount() const { return skillCount; }
+
+Skill Student::getSkill(int index) const {
+    if (index < 0 || index >= skillCount) return Skill();
+    return skills[index];
+}
+
+bool Student::addSkill(Skill skill) {
+    if (skillCount >= size) return false;
+    skills[skillCount] = skill;
+    skillCount++;
+    return true;
 }

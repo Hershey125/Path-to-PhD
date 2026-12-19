@@ -1,0 +1,3 @@
+Digital design|Digital logic|Verilog|FPGA prototyping|Timing analysis
+RF and analog circuits|Circuit simulation|Oscilloscope measurements|Impedance matching|Network analyzer measurements|PCB layout
+Embedded systems|Embedded C|Microcontroller programming|SPI communication|I2C communication

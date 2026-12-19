@@ -1,9 +1,31 @@
+#include <fstream>
+#include <vector>
+#include <cctype>
 #include <iostream>
 #include <sstream>
 #include <string>
 #include "Student.h"
 #include "Experience.h"
+#include "ProfileAnalyzer.h"
 using namespace std;
+
+bool askYesNo(const string& question, bool& yes) {
+    string answer;
+    while (true) {
+        cout << question << " (y/n): ";
+        if (!getline(cin, answer)) return false;
+        istringstream input(answer);
+        string word, extra;
+        if (input >> word && !(input >> extra)) {
+            for (char& c : word) c = tolower(static_cast<unsigned char>(c));
+            if (word == "y" || word == "yes" || word == "n" || word == "no") {
+                yes = word == "y" || word == "yes";
+                return true;
+            }
+        }
+        cout << "Please enter yes or no.\n";
+    }
+}
 
 int main() {
     string name, major, education, school, academicGoal;
@@ -28,7 +50,7 @@ int main() {
         if (!getline(cin, line)) return 1;
         stringstream input(line);
         if (input >> numberOfExperiences && !(input >> extra)
-            && numberOfExperiences >= 0 && numberOfExperiences <= 100) {
+&& numberOfExperiences >= 0 && numberOfExperiences <= 100) {
             break;
         }
         cout << "Enter a whole number from 0 to 100.\n";
@@ -65,5 +87,81 @@ int main() {
     }
 
     student.displayProfile();
+
+    string answer;
+    bool yes;
+    if (!askYesNo("\nCompare your profile with a sample EE PhD profile?", yes) || !yes)
+        return 0;
+
+    while (true) {
+        cout << "GPA (0 to 4, press Enter to skip): ";
+        if (!getline(cin, answer)) return 1;
+        if (answer.empty()) break;
+        istringstream input(answer);
+        double gpa;
+        char extra;
+        if (input >> gpa && !(input >> extra) && gpa >= 0 && gpa <= 4) {
+            student.setGPA(gpa);
+            break;
+        }
+        cout << "Please enter a GPA between 0 and 4.\n";
+    }
+
+    ifstream file("data/ee_skills.txt");
+    if (!file) {
+        cout << "Cannot open data/ee_skills.txt. Run from the project folder.\n";
+        return 1;
+    }
+
+    vector<IdealStudent> options;
+    string line;
+    while (getline(file, line)) {
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (line.empty()) continue;
+        IdealStudent option;
+        if (!option.loadFocus(line)) {
+            cout << "Each EE focus needs a name and 1 to 10 skills.\n";
+            return 1;
+        }
+        options.push_back(option);
+    }
+    if (options.empty()) {
+        cout << "No EE focus areas found in data/ee_skills.txt.\n";
+        return 1;
+    }
+
+    cout << "\nChoose an electrical engineering focus:\n";
+    for (size_t i = 0; i < options.size(); i++)
+        cout << i + 1 << ". " << options[i].getAcademicGoal() << "\n";
+
+    int choice;
+    while (true) {
+        cout << "Focus (1-" << options.size() << "): ";
+        if (!getline(cin, answer)) return 1;
+        istringstream input(answer);
+        char extra;
+        if (input >> choice && !(input >> extra) && choice >= 1
+            && choice <= static_cast<int>(options.size())) break;
+        cout << "Please choose a number from the menu.\n";
+    }
+
+    const IdealStudent& selected = options[choice - 1];
+    cout << "\nSkill checklist for " << selected.getAcademicGoal() << "\n";
+    for (int i = 0; i < selected.getSkillCount(); i++) {
+        string skillName = selected.getSkill(i);
+        if (!askYesNo("Do you have experience with " + skillName + "?", yes)) return 1;
+        if (yes) {
+            Skill skill;
+            skill.setName(skillName);
+            if (!student.addSkill(skill)) {
+                cout << "The skill list is full.\n";
+                return 1;
+            }
+        }
+    }
+
+    ProfileAnalyzer analyzer(selected);
+    analyzer.analyzeProfile(student);
+    analyzer.displayRecommendations();
     return 0;
 }

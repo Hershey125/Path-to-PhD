@@ -9,6 +9,7 @@ using namespace std;
 
 class Student {
 private:
+    double gpa = -1;
     string name;
     string major;
     string education;
@@ -24,6 +25,8 @@ private:
     int opportunityCount = 0;
 
 public:
+    double getGPA() const;
+    void setGPA(double value);
     Student();
     Student(string name, string major, string educationlevel, int experienceCapacity = 10);
     ~Student();

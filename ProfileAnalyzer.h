@@ -5,16 +5,21 @@
 #include "Recommendation.h"
 using namespace std;
 
+#include "IdealStudent.h"
+
 class ProfileAnalyzer {
 private:
+    IdealStudent ideal;
+    void analyzeGPA(const Student& student);
+    void analyzeExperiences(const Student& student);
+    void analyzeSkills(const Student& student);
     static const int size = 20;
     Recommendation recommendations[size];
     int recommendationCount = 0;
 
 public:
+    explicit ProfileAnalyzer(const IdealStudent& benchmark);
     void analyzeProfile(const Student& student);
-    void checkExperiences(const Student& student);
-    void checkSkills(const Student& student);
     void checkDeadlines(const Student& student);
     int getRecommendationCount() const;
     Recommendation getRecommendation(int index) const;
