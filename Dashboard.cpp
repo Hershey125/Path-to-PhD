@@ -42,7 +42,7 @@ void Dashboard::notify(const string& message) {
 
 void Dashboard::loadSample() {
     sample = true;
-    fields = {"Alex Chen", "Electrical Engineering", "Undergraduate",
+    fields = {"Harsheet Subedi", "Electrical Engineering", "Undergraduate",
               "Berkeley City College", "PhD in Electrical Engineering", "3.9", "2"};
     entries = {
         {"RF Research Intern", "Fermilab", "Research", "Tested RF components and measured signals with an oscilloscope."},
